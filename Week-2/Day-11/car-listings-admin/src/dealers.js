@@ -23,7 +23,6 @@ export function toDealers(data) {
 }
 
 export async function patchDealer(id, dealer) {
-  // DummyJSON never returns a 422, so this pretends to be Rails rejecting a used email
   if (dealer.email === 'taken@example.com') {
     throw { response: { status: 422, data: { errors: { email: ['has already been taken'] } } } }
   }
