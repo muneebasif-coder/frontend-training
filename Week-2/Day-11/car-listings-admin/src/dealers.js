@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 export const dealersApi = axios.create({
-  baseURL: import.meta.env.VITE_DEALERS_API_URL,
+  baseURL: 'https://dummyjson.com',
 })
 
 const saved = {}
