@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { signIn, signOut } from './authApi.js'
 
 const AppContext = createContext(null)
 
@@ -9,6 +10,7 @@ const words = {
     allCars: 'All cars',
     addCar: 'Add car',
     dealers: 'Dealers',
+    logout: 'Log out',
     cars: 'Cars',
     search: 'Search',
     make: 'Make',
@@ -29,6 +31,7 @@ const words = {
     allCars: 'كل السيارات',
     addCar: 'إضافة سيارة',
     dealers: 'الوكلاء',
+    logout: 'تسجيل الخروج',
     cars: 'السيارات',
     search: 'بحث',
     make: 'الماركة',
@@ -47,19 +50,28 @@ const words = {
 
 export function AppProvider({ children }) {
   const [lang, setLang] = useState('en')
-  const user = { name: 'Ali', role: 'admin' }
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')))
 
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
   }, [lang])
 
+  async function login(username, password) {
+    setUser(await signIn(username, password))
+  }
+
+  function logout() {
+    signOut()
+    setUser(null)
+  }
+
   function t(key) {
     return words[lang][key]
   }
 
   return (
-    <AppContext value={{ user, lang, setLang, t }}>
+    <AppContext value={{ user, login, logout, lang, setLang, t }}>
       {children}
     </AppContext>
   )

@@ -2,7 +2,7 @@ import { Link, Outlet } from 'react-router-dom'
 import { useApp } from './AppContext.jsx'
 
 function Layout() {
-  const { user, lang, setLang, t } = useApp()
+  const { user, logout, lang, setLang, t } = useApp()
 
   return (
     <main>
@@ -10,7 +10,8 @@ function Layout() {
       <p>{t('signedInAs')} {user.name}</p>
       <button onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>
         {lang === 'en' ? 'العربية' : 'English'}
-      </button>
+      </button>{' '}
+      <button onClick={logout}>{t('logout')}</button>
       <nav>
         <Link to="/cars">{t('allCars')}</Link> | <Link to="/cars/new">{t('addCar')}</Link> | <Link to="/dealers">{t('dealers')}</Link>
       </nav>

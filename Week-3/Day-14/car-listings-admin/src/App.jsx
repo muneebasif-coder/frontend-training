@@ -9,6 +9,8 @@ import DealerDetail from './DealerDetail.jsx'
 import DealerForm from './DealerForm.jsx'
 import DealerList from './DealerList.jsx'
 import Layout from './Layout.jsx'
+import Login from './Login.jsx'
+import ProtectedRoute from './ProtectedRoute.jsx'
 
 function App() {
   const { items: cars, status } = useSelector(state => state.cars)
@@ -35,14 +37,17 @@ function App() {
 
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/cars" element={carsPage(<CarList favs={favs} onToggleFav={toggleFav} />)} />
-        <Route path="/cars/new" element={carsPage(<CarForm cars={cars} onSaved={handleSaved} />)} />
-        <Route path="/cars/:id" element={carsPage(<CarDetail cars={cars} />)} />
-        <Route path="/cars/:id/edit" element={carsPage(<CarForm cars={cars} onSaved={handleSaved} />)} />
-        <Route path="/dealers" element={<DealerList />} />
-        <Route path="/dealers/:id" element={<DealerDetail />} />
-        <Route path="/dealers/:id/edit" element={<DealerForm />} />
+      <Route path="/login" element={<Login />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          <Route path="/cars" element={carsPage(<CarList favs={favs} onToggleFav={toggleFav} />)} />
+          <Route path="/cars/new" element={carsPage(<CarForm cars={cars} onSaved={handleSaved} />)} />
+          <Route path="/cars/:id" element={carsPage(<CarDetail cars={cars} />)} />
+          <Route path="/cars/:id/edit" element={carsPage(<CarForm cars={cars} onSaved={handleSaved} />)} />
+          <Route path="/dealers" element={<DealerList />} />
+          <Route path="/dealers/:id" element={<DealerDetail />} />
+          <Route path="/dealers/:id/edit" element={<DealerForm />} />
+        </Route>
       </Route>
       <Route path="*" element={<Navigate to="/cars" replace />} />
     </Routes>

@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { dealersApi, deleteDealer, toDealer } from './dealers.js'
+import { useApp } from './AppContext.jsx'
+import { authApi } from './authApi.js'
+import { deleteDealer, toDealer } from './dealers.js'
 import { useFetch } from './useFetch.js'
 
 function DealerDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { data: dealer, status } = useFetch(`/users/${id}?select=company,email,phone,address`, toDealer, dealersApi)
+  const { data: dealer, status } = useFetch(`/users/${id}?select=company,email,phone,address`, toDealer, authApi)
+  const { user } = useApp()
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
 
@@ -36,9 +39,11 @@ function DealerDetail() {
       <p>Phone: {dealer.phone}</p>
       <p>City: {dealer.city}</p>
       <Link to={`/dealers/${dealer.id}/edit`}>Edit</Link>{' '}
-      <button onClick={handleDelete} disabled={deleting}>
-        {deleting ? 'Deleting...' : 'Delete'}
-      </button>
+      {user.role === 'admin' && (
+        <button onClick={handleDelete} disabled={deleting}>
+          {deleting ? 'Deleting...' : 'Delete'}
+        </button>
+      )}
       {deleteError && <p role="alert">{deleteError}</p>}
     </section>
   )

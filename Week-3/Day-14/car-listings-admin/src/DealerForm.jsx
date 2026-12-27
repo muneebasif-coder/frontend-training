@@ -1,7 +1,8 @@
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import { dealersApi, patchDealer, toDealer } from './dealers.js'
+import { authApi } from './authApi.js'
+import { patchDealer, toDealer } from './dealers.js'
 import { useFetch } from './useFetch.js'
 
 const schema = Yup.object({
@@ -14,7 +15,7 @@ const schema = Yup.object({
 function DealerForm() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { data: dealer, status } = useFetch(`/users/${id}?select=company,email,phone,address`, toDealer, dealersApi)
+  const { data: dealer, status } = useFetch(`/users/${id}?select=company,email,phone,address`, toDealer, authApi)
 
   if (status === 'loading') return <p>Loading dealer...</p>
   if (status === 'error') return <p role="alert">Could not load this dealer.</p>

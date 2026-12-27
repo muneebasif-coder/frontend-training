@@ -1,6 +1,7 @@
 import { Table } from 'antd'
 import { Link, useSearchParams } from 'react-router-dom'
-import { dealersApi, toDealers } from './dealers.js'
+import { authApi } from './authApi.js'
+import { toDealers } from './dealers.js'
 import { useFetch } from './useFetch.js'
 
 const pageSize = 10
@@ -16,7 +17,7 @@ function DealerList() {
   const [params, setParams] = useSearchParams()
   const page = Number(params.get('page')) || 1
   const skip = (page - 1) * pageSize
-  const { data, status } = useFetch(`/users?limit=${pageSize}&skip=${skip}&select=company,email,phone,address`, toDealers, dealersApi)
+  const { data, status } = useFetch(`/users?limit=${pageSize}&skip=${skip}&select=company,email,phone,address`, toDealers, authApi)
 
   if (status === 'error') return <p role="alert">Could not load dealers. Please try again later.</p>
 

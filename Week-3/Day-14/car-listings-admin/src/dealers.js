@@ -1,8 +1,4 @@
-import axios from 'axios'
-
-export const dealersApi = axios.create({
-  baseURL: 'https://dummyjson.com',
-})
+import { authApi } from './authApi.js'
 
 const saved = {}
 const deleted = []
@@ -30,7 +26,7 @@ export async function patchDealer(id, dealer) {
     throw { response: { status: 422, data: { errors: { email: ['has already been taken'] } } } }
   }
 
-  const res = await dealersApi.patch(`/users/${id}`, {
+  const res = await authApi.patch(`/users/${id}`, {
     email: dealer.email,
     phone: dealer.phone,
     company: { name: dealer.name },
@@ -47,6 +43,6 @@ export async function patchDealer(id, dealer) {
 }
 
 export async function deleteDealer(id) {
-  await dealersApi.delete(`/users/${id}`)
+  await authApi.delete(`/users/${id}`)
   deleted.push(Number(id))
 }
